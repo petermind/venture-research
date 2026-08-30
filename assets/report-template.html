@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【替换】项目名 · 调研报告</title>
+<!-- 图表库。目标网络可能屏蔽 CDN 时,把这个文件内联进来 -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+
+:root{--navy:#1F3A5F;--navy-2:#2C5282;--accent:#C0392B;--green:#1E7A46;--amber:#B7791F;
+--ink:#1A202C;--muted:#5A6577;--line:#E2E8F0;--bg:#FFFFFF;--soft:#F7F9FC;--soft-2:#EDF2F7;
+--datuk:#8A5A0B;--tech:#2C7A7B;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--soft);color:var(--ink);
+font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+font-size:15px;line-height:1.78;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1180px;margin:0 auto;background:var(--bg);box-shadow:0 0 40px rgba(0,0,0,.06);}
+.docnav{background:#122740;padding:9px 56px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;}
+.docnav span{color:rgba(255,255,255,.55);margin-right:6px;}
+.docnav a{color:rgba(255,255,255,.78);text-decoration:none;padding:4px 13px;border-radius:16px;
+border:1px solid rgba(255,255,255,.22);transition:.15s;}
+.docnav a:hover{background:rgba(255,255,255,.12);color:#fff;}
+.docnav a.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;}
+.hero{background:linear-gradient(135deg,#16304F 0%,#1F3A5F 45%,#2C5282 100%);
+color:#fff;padding:56px 56px 46px;position:relative;overflow:hidden;}
+.hero:after{content:"";position:absolute;right:-100px;top:-110px;width:420px;height:420px;
+background:radial-gradient(circle,rgba(30,122,70,.30),transparent 68%);border-radius:50%;}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+padding:5px 14px;border-radius:20px;font-size:12.5px;letter-spacing:.5px;margin-bottom:18px;}
+.hero h1{margin:0 0 8px;font-size:38px;line-height:1.28;font-weight:700;letter-spacing:-.5px;position:relative;z-index:2;}
+.hero h2{margin:0 0 20px;font-size:19px;font-weight:600;color:#A7E3C0;letter-spacing:.4px;position:relative;z-index:2;}
+.hero .scope{font-size:14px;color:rgba(255,255,255,.85);line-height:2;position:relative;z-index:2;max-width:850px;}
+.hero .meta{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);
+font-size:12.5px;color:rgba(255,255,255,.72);display:flex;gap:26px;flex-wrap:wrap;position:relative;z-index:2;}
+nav.toc{background:var(--navy);position:sticky;top:0;z-index:50;padding:0 36px;
+display:flex;gap:2px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.1);}
+nav.toc a{color:rgba(255,255,255,.72);text-decoration:none;font-size:12.5px;padding:11px 9px;
+border-bottom:2px solid transparent;transition:.15s;white-space:nowrap;}
+nav.toc a:hover{color:#fff;border-bottom-color:var(--accent);background:rgba(255,255,255,.06);}
+main{padding:42px 56px 60px;}
+section{margin-bottom:46px;scroll-margin-top:56px;}
+h3.sec{font-size:23px;margin:0 0 6px;color:var(--navy);font-weight:700;letter-spacing:-.2px;
+padding-left:14px;border-left:5px solid var(--accent);line-height:1.35;}
+.sec-sub{color:var(--muted);font-size:13.5px;margin:0 0 22px;padding-left:19px;}
+h4{font-size:16.5px;color:var(--navy-2);margin:28px 0 10px;font-weight:700;}
+h5{font-size:14.5px;color:var(--ink);margin:18px 0 8px;font-weight:700;}
+p{margin:0 0 13px;}
+ul,ol{margin:0 0 14px;padding-left:22px;}
+li{margin-bottom:7px;}
+strong{color:var(--navy);}
+em{font-style:normal;background:linear-gradient(transparent 62%,#FDE68A 62%);font-weight:600;color:var(--ink);}
+.lead{font-size:16px;line-height:1.85;color:#2D3748;background:var(--soft);
+border-left:4px solid var(--navy-2);padding:18px 22px;margin-bottom:22px;border-radius:0 8px 8px 0;}
+.verdict{border-radius:10px;padding:22px 26px;margin:20px 0;color:#fff;
+background:linear-gradient(120deg,#1E7A46,#2F9A5E);box-shadow:0 6px 20px rgba(30,122,70,.18);}
+.verdict.warn{background:linear-gradient(120deg,#9B2C1E,#C0392B);box-shadow:0 6px 20px rgba(192,57,43,.18);}
+.verdict.amber{background:linear-gradient(120deg,#8A5A0B,#B7791F);box-shadow:0 6px 20px rgba(183,121,31,.18);}
+.verdict h4{color:#fff;margin:0 0 8px;font-size:17px;}
+.verdict p{margin:0 0 6px;color:rgba(255,255,255,.94);font-size:14.5px;}
+.verdict p:last-child{margin-bottom:0;}
+.verdict ul{color:rgba(255,255,255,.94);font-size:14px;margin-bottom:0;}
+.verdict strong{color:#fff;}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0 26px;}
+.kpi{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+.kpi .n{font-size:25px;font-weight:700;color:var(--navy);line-height:1.2;letter-spacing:-.5px;}
+.kpi .n small{font-size:14px;font-weight:600;color:var(--navy-2);}
+.kpi .l{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5;}
+.kpi.red .n{color:var(--accent);} .kpi.green .n{color:var(--green);} .kpi.amber .n{color:var(--amber);}
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:13.5px;}
+th{background:var(--navy);color:#fff;padding:10px 12px;text-align:left;font-weight:600;font-size:13px;border:1px solid var(--navy);}
+td{padding:9px 12px;border:1px solid var(--line);vertical-align:top;}
+tbody tr:nth-child(even){background:var(--soft);}
+tbody tr:hover{background:#EEF4FB;}
+td.num{text-align:right;font-variant-numeric:tabular-nums;}
+.tag-ok{background:#D9F2E4;color:#1E7A46;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap;}
+.tag-no{background:#FBE0DC;color:#9B2C1E;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap;}
+.tag-mid{background:#FCEFD3;color:#8A5A0B;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap;}
+.who{padding:2px 9px;border-radius:12px;font-size:12px;font-weight:600;white-space:nowrap;color:#fff;}
+.w-d{background:var(--datuk);} .w-t{background:var(--tech);} .w-b{background:var(--navy-2);}
+.chartbox{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px 14px;margin:20px 0;}
+.chartbox .ct{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+.chartbox .cs{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+.chartwrap{position:relative;height:330px;}
+.chartwrap.tall{height:420px;}
+.note{font-size:12.5px;color:var(--muted);background:var(--soft-2);border-radius:8px;padding:11px 15px;margin:14px 0;line-height:1.7;}
+.note b{color:var(--navy);}
+.redline{font-size:13px;background:#FBEEEC;border:1px solid #EFC3BC;border-left:4px solid var(--accent);
+border-radius:0 8px 8px 0;padding:13px 17px;margin:15px 0;color:#7B241C;line-height:1.75;}
+.redline b{color:#9B2C1E;}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:18px 20px;}
+.card h5{margin-top:0;color:var(--navy);}
+.card p{font-size:13.5px;margin-bottom:8px;}
+.card ul{font-size:13.5px;margin-bottom:0;}
+.card.d{border-top:4px solid var(--datuk);} .card.t{border-top:4px solid var(--tech);}
+.funnel{display:flex;flex-direction:column;gap:10px;margin:18px 0;}
+.funnel .f{display:flex;gap:16px;align-items:flex-start;border-radius:10px;padding:15px 18px;border:1px solid var(--line);}
+.funnel .f .b{flex:0 0 92px;text-align:center;font-weight:700;font-size:12.5px;padding:9px 4px;border-radius:8px;color:#fff;line-height:1.4;}
+.funnel .f1{background:#FBEEEC;} .funnel .f1 .b{background:#C0392B;}
+.funnel .f2{background:#FDF6E7;} .funnel .f2 .b{background:#B7791F;}
+.funnel .f3{background:#EAF6EF;} .funnel .f3 .b{background:#1E7A46;}
+.funnel .f .c{flex:1;font-size:13.5px;line-height:1.7;}
+.funnel .f .c b{display:block;font-size:14.5px;color:var(--navy);margin-bottom:3px;}
+.timeline{border-left:3px solid var(--line);padding-left:24px;margin:20px 0 8px;}
+.tl{position:relative;margin-bottom:24px;}
+.tl:before{content:"";position:absolute;left:-31px;top:5px;width:13px;height:13px;border-radius:50%;
+background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 2px var(--accent);}
+.tl .ph{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.6px;}
+.tl h5{margin:2px 0 7px;font-size:15.5px;color:var(--navy);}
+.tl ul{font-size:13.5px;margin-bottom:0;}
+.gate{background:#FFF9E6;border:1px solid #F0D48A;border-radius:8px;padding:12px 16px;margin-top:10px;font-size:13px;}
+.gate b{color:#8A5A0B;}
+.chk{list-style:none;padding-left:0;}
+.chk li{position:relative;padding-left:30px;margin-bottom:11px;font-size:13.8px;}
+.chk li:before{content:"☐";position:absolute;left:4px;top:-1px;font-size:17px;color:var(--navy-2);}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:10px 0 16px;align-items:center;}
+footer{background:var(--navy);color:rgba(255,255,255,.72);padding:28px 56px 34px;font-size:12.5px;line-height:1.9;}
+footer b{color:#fff;}
+.disc{background:#FBEEEC;border:1px solid #EFC3BC;border-radius:8px;padding:14px 18px;font-size:13px;color:#7B241C;line-height:1.75;}
+.srcs{font-size:12.5px;color:var(--muted);line-height:1.9;}
+.ring{display:flex;flex-direction:column;gap:10px;margin:18px 0;}
+@media(max-width:880px){
+ main{padding:28px 20px 40px;} .hero{padding:34px 20px 30px;} .hero h1{font-size:26px;} .hero h2{font-size:16px;}
+ nav.toc,.docnav{padding-left:12px;padding-right:12px;} .cols,.cols3{grid-template-columns:1fr;} footer{padding:22px 20px;}
+ table{font-size:12.5px;} th,td{padding:7px 8px;} .chartwrap{height:290px;}
+ .funnel .f{flex-direction:column;gap:8px;} .funnel .f .b{flex:none;width:100%;}
+ .tblscroll{overflow-x:auto;}
+}</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== 多文档互链导航(单文档时删掉整块)===== -->
+<div class="docnav">
+  <span>本项目文档:</span>
+  <a href="#" class="on">① 市场与可行性调研</a>
+  <a href="#">② 投资落地执行方案</a>
+</div>
+
+<!-- ===== 封面 ===== -->
+<header class="hero">
+  <div class="tag">【替换】文件性质与免责提示</div>
+  <h1>【替换】主标题<br>可以两行</h1>
+  <h2>【替换】副标题 —— 用一句话说清结论方向</h2>
+  <div class="scope">
+    <b>研究问题:</b>【替换】把用户的原问题拆成 3–5 个子问题列在这里,
+    让读者一眼看到这份报告回答了什么。<br>
+    <b>方法:</b>【替换】数据来源与口径说明。
+  </div>
+  <div class="meta">
+    <span>编制日期:YYYY 年 M 月 D 日</span>
+    <span>数据截至:YYYY 年 M 月</span>
+    <span>货币:【替换】</span>
+  </div>
+</header>
+
+<!-- ===== 目录导航(sticky)===== -->
+<nav class="toc">
+  <a href="#s1">摘要与结论</a>
+  <a href="#s2">第二章</a>
+  <a href="#s3">第三章</a>
+</nav>
+
+<main>
+
+<!-- ===== 第一章:摘要与结论 ===== -->
+<section id="s1">
+  <h3 class="sec">一、摘要与结论</h3>
+  <p class="sec-sub">一句话说明本章要解决什么。</p>
+
+  <!-- 开头:一句话总判断,带最关键的那个数字 -->
+  <div class="lead">
+    <b>总判断:</b>【替换】用一句话给出结论,必须带数字。
+    例:"本地建厂成立,但出口欧美不成立——普通产品物流占货值 154–222%。"
+  </div>
+
+  <!-- KPI 卡:3–4 个关键数字 -->
+  <div class="kpis">
+    <div class="kpi"><div class="n">412<small> 亿美元</small></div><div class="l">说明文字,含年份与口径</div></div>
+    <div class="kpi green"><div class="n">8.66%</div><div class="l">绿色=正面指标</div></div>
+    <div class="kpi red"><div class="n">154–222%</div><div class="l">红色=负面/致命指标</div></div>
+    <div class="kpi amber"><div class="n">USD 800</div><div class="l">黄色=阈值/条件</div></div>
+  </div>
+
+  <!-- 分拆子结论表:绿/红/黄三色 -->
+  <div class="tblscroll">
+  <table>
+    <thead><tr><th style="width:26%">子问题</th><th style="width:14%">判断</th><th style="width:60%">依据</th></tr></thead>
+    <tbody>
+      <tr><td>子问题一</td><td><span class="tag-ok">成立</span></td><td>带数字的依据</td></tr>
+      <tr><td>子问题二</td><td><span class="tag-no">不成立</span></td><td>带数字的依据</td></tr>
+      <tr><td>子问题三</td><td><span class="tag-mid">有条件成立</span></td><td>阈值是什么</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- 结论块:绿=成立 / warn 红=不成立 / amber 黄=有条件。每章至多一个 -->
+  <div class="verdict">
+    <h4>✅ 成立的部分</h4>
+    <p>展开说明。</p>
+  </div>
+  <div class="verdict warn">
+    <h4>❌ 不成立的部分</h4>
+    <p>展开说明,把最关键的数字放进来。</p>
+  </div>
+  <div class="verdict amber">
+    <h4>⚠️ 有条件成立的部分</h4>
+    <p>阈值是什么,达到阈值后成立。</p>
+  </div>
+</section>
+
+<!-- ===== 图表 + 表格章节示例 ===== -->
+<section id="s2">
+  <h3 class="sec">二、【替换】章节标题</h3>
+  <p class="sec-sub">本章要点。</p>
+
+  <h4>2.1 小节</h4>
+  <p>正文。<strong>关键词加粗</strong>,<em>需要高亮的用 em(黄色底纹)</em>。</p>
+
+  <!-- 图表容器:标题 + 读图提示 + 画布。读图提示不可省 -->
+  <div class="chartbox">
+    <div class="ct">图 1 · 【替换】图表标题</div>
+    <div class="cs">【替换】一句话说明这张图在讲什么、该看哪里</div>
+    <div class="chartwrap"><canvas id="c1"></canvas></div>
+  </div>
+
+  <!-- 数据表:数字列加 class="num" 右对齐 -->
+  <div class="tblscroll">
+  <table>
+    <thead><tr><th>项目</th><th>数值</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>行一</td><td class="num">1,234</td><td>说明</td></tr>
+      <tr style="background:#EEF4FB;"><td><b>合计</b></td><td class="num"><b>1,234</b></td><td>汇总行加浅蓝底</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note"><b>口径说明:</b>用 note 块放次要说明、数据口径、计算方法。</div>
+
+  <!-- 红线块:合规风险、致命约束。全文控制在 3–5 个 -->
+  <div class="redline">
+    <b>⚠️ 【替换】红线标题</b><br>
+    法规名称、生效日期、罚则、对本项目的直接含义。
+  </div>
+</section>
+
+<!-- ===== 分工 / 路线图 / 清单章节示例 ===== -->
+<section id="s3">
+  <h3 class="sec">三、【替换】执行类章节</h3>
+  <p class="sec-sub">本章要点。</p>
+
+  <!-- 责任方图例 -->
+  <div class="legend">
+    <span><span class="who w-d">A方</span> 主责</span>
+    <span><span class="who w-t">B方</span> 主责</span>
+    <span><span class="who w-b">共同</span> 需双方签字</span>
+  </div>
+
+  <!-- RACI 表 -->
+  <div class="tblscroll">
+  <table>
+    <thead><tr><th>事项</th><th>主责</th><th>A方职责</th><th>B方职责</th></tr></thead>
+    <tbody>
+      <tr><td>示例事项</td><td><span class="who w-b">共同</span></td><td>R — 执行</td><td><b>A — 一票否决权</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- 并列卡片:cols=两栏 / cols3=三栏 -->
+  <div class="cols">
+    <div class="card d"><h5>A 方职责</h5><ul><li>要点</li></ul></div>
+    <div class="card t"><h5>B 方职责</h5><ul><li>要点</li></ul></div>
+  </div>
+
+  <!-- 三层漏斗 -->
+  <div class="funnel">
+    <div class="f f1"><div class="b">顶层<br>认知</div><div class="c"><b>渠道名</b>说明文字</div></div>
+    <div class="f f2"><div class="b">中层<br>信任</div><div class="c"><b>渠道名</b>说明文字</div></div>
+    <div class="f f3"><div class="b">底层<br>成交</div><div class="c"><b>渠道名</b>说明文字</div></div>
+  </div>
+
+  <!-- 时间轴 + Gate -->
+  <div class="timeline">
+    <div class="tl">
+      <div class="ph">M1 – M3 · 阶段名</div>
+      <h5>这个阶段要达成什么</h5>
+      <ul><li><span class="who w-d">A方</span> 具体动作</li>
+          <li><span class="who w-t">B方</span> 具体动作</li></ul>
+      <div class="gate"><b>Gate 1(M3 末):</b>① 条件一;② 条件二;③ 条件三。
+      <b>三项达成 ≥2 项方可进入下一阶段;未达成则改做 X。</b></div>
+    </div>
+  </div>
+
+  <!-- 甘特图 -->
+  <div class="chartbox">
+    <div class="ct">图 2 · 执行时间轴</div>
+    <div class="cs">横轴为月份;条形起止即任务窗口</div>
+    <div class="chartwrap tall"><canvas id="c2"></canvas></div>
+  </div>
+
+  <!-- 勾选清单 -->
+  <div class="card"><h5>🅐 A 方(第 1–30 天)</h5>
+    <ul class="chk"><li>具体动作,能直接派给一个人执行</li><li>再一条</li></ul>
+  </div>
+
+  <!-- 来源清单 -->
+  <h4>数据来源</h4>
+  <ol class="srcs">
+    <li><span class="s">官方</span> 来源名称 <span class="u">url</span></li>
+    <li><span class="s">推算</span> 自建框架模型,非预测</li>
+  </ol>
+
+  <!-- 免责与口径 -->
+  <div class="disc">
+    <b>免责与使用说明</b><br>
+    ① 数据截至日期与政策变动提示。<br>
+    ② 哪些数字是量级模型而非预测。<br>
+    ③ 需由专业人士出具正式意见的部分。<br>
+    ④ 本文件不构成投资建议。
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <b>【替换】文档标题</b><br>
+  编制日期:YYYY-MM-DD　|　数据截至:YYYY-MM<br>
+  一句话核心结论
+</footer>
+
+</div>
+
+<script>
+/* 统一配色:红=负面 绿=正面 黄=有条件 灰=对照 */
+const NAVY='#1F3A5F', NAVY2='#2C5282', ACCENT='#C0392B',
+      GREEN='#1E7A46', AMBER='#B7791F', TEAL='#2C7A7B', GREY='#A0AEC0';
+Chart.defaults.font.family='"Microsoft YaHei","PingFang SC","Helvetica Neue",Arial,sans-serif';
+Chart.defaults.font.size=12;
+Chart.defaults.color='#5A6577';
+const noGrid={grid:{display:false}}, softGrid={grid:{color:'#E2E8F0'}};
+
+/* 示例:柱+折线双数据集(柱=投入,折线=产出) */
+new Chart(document.getElementById('c1'),{
+data:{labels:['类目A','类目B','类目C'],
+datasets:[
+ {type:'bar',label:'投入 (%)',data:[18,15,13],backgroundColor:NAVY2,borderRadius:4,order:2},
+ {type:'line',label:'产出 (%)',data:[16,14,22],borderColor:ACCENT,backgroundColor:ACCENT,
+  borderWidth:2.5,tension:.3,pointRadius:5,order:1}]},
+options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+plugins:{legend:{position:'bottom'}},
+scales:{y:{...softGrid,beginAtZero:true,ticks:{callback:v=>v+'%'}},x:noGrid}}});
+
+/* 示例:甘特图 —— Chart.js 无原生甘特,用浮动横向柱 data:[[起,止]] */
+const TASKS=[
+ ['任务一',1,3,NAVY2],
+ ['任务二',2,6,TEAL],
+ ['任务三',5,9,ACCENT],
+ ['任务四',8,12,GREEN]
+];
+new Chart(document.getElementById('c2'),{type:'bar',
+data:{labels:TASKS.map(t=>t[0]),
+datasets:[{label:'任务窗口(月)',data:TASKS.map(t=>[t[1],t[2]]),
+backgroundColor:TASKS.map(t=>t[3]),borderRadius:3,borderSkipped:false,barPercentage:.72}]},
+options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
+plugins:{legend:{display:false},
+ tooltip:{callbacks:{label:c=>' 第 '+c.raw[0]+' – '+c.raw[1]+' 个月'}}},
+scales:{x:{...softGrid,min:0,max:13,ticks:{stepSize:2,callback:v=>'M'+v}},y:noGrid}}});
+
+/* 其他常用模式:
+   堆叠柱 → scales:{x:{stacked:true},y:{stacked:true,max:100}}
+   条件着色 → backgroundColor: c => c.raw<0 ? ACCENT : GREEN
+   横向排序柱 → indexAxis:'y'
+*/
+</script>
+</body>
+</html>
